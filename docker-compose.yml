@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+    restart: unless-stopped
+  db:
+    image: mariadb:10.11
+    command: --lower-case-table-names=1
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+      MARIADB_DATABASE: jetsetfly
+    volumes:
+      - ./jetsetfly.sql:/docker-entrypoint-initdb.d/init.sql
+      - dbdata:/var/lib/mysql
+    restart: unless-stopped
+volumes:
+  dbdata:
