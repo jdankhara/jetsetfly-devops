@@ -1,1 +1,9 @@
 .env
+.env
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfvars
+.env
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfvars
